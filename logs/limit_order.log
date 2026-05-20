@@ -1,0 +1,85 @@
+2026-05-19 21:14:39 | INFO | bot.client | API request | method=POST url=https://testnet.binancefuture.com/fapi/v1/order signed=True params={'symbol': 'BTCUSDT', 'side': 'SELL', 'type': 'LIMIT', 'quantity': '0.001', 'newOrderRespType': 'RESULT', 'timeInForce': 'GTC', 'price': '200000', 'timestamp': 1779205479672, 'recvWindow': 5000, 'signature': 'c99063e12dd76dd993ca1583655742c795dda790f200a305a65b54e0073dab0a'}
+2026-05-19 21:14:40 | ERROR | bot.client | Network failure while calling Binance
+Traceback (most recent call last):
+  File "C:\Users\Admin\AppData\Roaming\Python\Python313\site-packages\urllib3\connection.py", line 204, in _new_conn
+    sock = connection.create_connection(
+        (self._dns_host, self.port),
+    ...<2 lines>...
+        socket_options=self.socket_options,
+    )
+  File "C:\Users\Admin\AppData\Roaming\Python\Python313\site-packages\urllib3\util\connection.py", line 85, in create_connection
+    raise err
+  File "C:\Users\Admin\AppData\Roaming\Python\Python313\site-packages\urllib3\util\connection.py", line 73, in create_connection
+    sock.connect(sa)
+    ~~~~~~~~~~~~^^^^
+PermissionError: [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Admin\AppData\Roaming\Python\Python313\site-packages\urllib3\connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "C:\Users\Admin\AppData\Roaming\Python\Python313\site-packages\urllib3\connectionpool.py", line 488, in _make_request
+    raise new_e
+  File "C:\Users\Admin\AppData\Roaming\Python\Python313\site-packages\urllib3\connectionpool.py", line 464, in _make_request
+    self._validate_conn(conn)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\Admin\AppData\Roaming\Python\Python313\site-packages\urllib3\connectionpool.py", line 1093, in _validate_conn
+    conn.connect()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\Admin\AppData\Roaming\Python\Python313\site-packages\urllib3\connection.py", line 759, in connect
+    self.sock = sock = self._new_conn()
+                       ~~~~~~~~~~~~~~^^
+  File "C:\Users\Admin\AppData\Roaming\Python\Python313\site-packages\urllib3\connection.py", line 219, in _new_conn
+    raise NewConnectionError(
+        self, f"Failed to establish a new connection: {e}"
+    ) from e
+urllib3.exceptions.NewConnectionError: HTTPSConnection(host='testnet.binancefuture.com', port=443): Failed to establish a new connection: [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Admin\AppData\Roaming\Python\Python313\site-packages\requests\adapters.py", line 667, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "C:\Users\Admin\AppData\Roaming\Python\Python313\site-packages\urllib3\connectionpool.py", line 841, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "C:\Users\Admin\AppData\Roaming\Python\Python313\site-packages\urllib3\util\retry.py", line 535, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='testnet.binancefuture.com', port=443): Max retries exceeded with url: /fapi/v1/order?symbol=BTCUSDT&side=SELL&type=LIMIT&quantity=0.001&newOrderRespType=RESULT&timeInForce=GTC&price=200000&timestamp=1779205479672&recvWindow=5000&signature=c99063e12dd76dd993ca1583655742c795dda790f200a305a65b54e0073dab0a (Caused by NewConnectionError("HTTPSConnection(host='testnet.binancefuture.com', port=443): Failed to establish a new connection: [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions"))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Admin\OneDrive\Desktop\primetrade.ai\bot\client.py", line 87, in _request
+    response = self.session.request(
+        method=method.upper(),
+    ...<3 lines>...
+        timeout=self.timeout_seconds,
+    )
+  File "C:\Users\Admin\AppData\Roaming\Python\Python313\site-packages\requests\sessions.py", line 589, in request
+    resp = self.send(prep, **send_kwargs)
+  File "C:\Users\Admin\AppData\Roaming\Python\Python313\site-packages\requests\sessions.py", line 703, in send
+    r = adapter.send(request, **kwargs)
+  File "C:\Users\Admin\AppData\Roaming\Python\Python313\site-packages\requests\adapters.py", line 700, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPSConnectionPool(host='testnet.binancefuture.com', port=443): Max retries exceeded with url: /fapi/v1/order?symbol=BTCUSDT&side=SELL&type=LIMIT&quantity=0.001&newOrderRespType=RESULT&timeInForce=GTC&price=200000&timestamp=1779205479672&recvWindow=5000&signature=c99063e12dd76dd993ca1583655742c795dda790f200a305a65b54e0073dab0a (Caused by NewConnectionError("HTTPSConnection(host='testnet.binancefuture.com', port=443): Failed to establish a new connection: [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions"))
+2026-05-19 21:14:40 | ERROR | __main__ | Network/request error: Network error: HTTPSConnectionPool(host='testnet.binancefuture.com', port=443): Max retries exceeded with url: /fapi/v1/order?symbol=BTCUSDT&side=SELL&type=LIMIT&quantity=0.001&newOrderRespType=RESULT&timeInForce=GTC&price=200000&timestamp=1779205479672&recvWindow=5000&signature=c99063e12dd76dd993ca1583655742c795dda790f200a305a65b54e0073dab0a (Caused by NewConnectionError("HTTPSConnection(host='testnet.binancefuture.com', port=443): Failed to establish a new connection: [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions"))
+2026-05-19 21:15:26 | INFO | bot.client | API request | method=POST url=https://testnet.binancefuture.com/fapi/v1/order signed=True params={'symbol': 'BTCUSDT', 'side': 'SELL', 'type': 'LIMIT', 'quantity': '0.001', 'newOrderRespType': 'RESULT', 'timeInForce': 'GTC', 'price': '200000', 'timestamp': 1779205526373, 'recvWindow': 5000, 'signature': '6c0c9559633e9f41b9aa7c2c7b97e560422b1f6990a9de2b4f992df0ac757499'}
+2026-05-19 21:15:31 | INFO | bot.client | API response | status_code=200 payload={'orderId': 13163366506, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'NjlDP2nA7wbonbt8UU6ohy', 'price': '200000.00', 'avgPrice': '0.00', 'origQty': '0.0010', 'executedQty': '0.0000', 'cumQty': '0.0000', 'cumQuote': '0.000000', 'timeInForce': 'GTC', 'type': 'LIMIT', 'reduceOnly': False, 'closePosition': False, 'side': 'SELL', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'LIMIT', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1779205530854}
+2026-05-19 21:15:31 | INFO | bot.client | API request | method=GET url=https://testnet.binancefuture.com/fapi/v1/order signed=True params={'symbol': 'BTCUSDT', 'orderId': 13163366506, 'timestamp': 1779205531019, 'recvWindow': 5000, 'signature': '7278d32b0d0755964e1c195e8957af545a3116ae5d8a6320a9b8ef81fbcd4efb'}
+2026-05-19 21:15:33 | INFO | bot.client | API response | status_code=200 payload={'orderId': 13163366506, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'NjlDP2nA7wbonbt8UU6ohy', 'price': '200000.00', 'avgPrice': '0.00', 'origQty': '0.0010', 'executedQty': '0.0000', 'cumQuote': '0.000000', 'timeInForce': 'GTC', 'type': 'LIMIT', 'reduceOnly': False, 'closePosition': False, 'side': 'SELL', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'LIMIT', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'time': 1779205530854, 'updateTime': 1779205530854}
+2026-05-19 21:18:43 | INFO | bot.client | API request | method=POST url=https://testnet.binancefuture.com/fapi/v1/order signed=True params={'symbol': 'BTCUSDT', 'side': 'SELL', 'type': 'LIMIT', 'quantity': '0.001', 'newOrderRespType': 'RESULT', 'timeInForce': 'GTC', 'price': '200000', 'timestamp': 1779205723003, 'recvWindow': 5000, 'signature': 'b3bae15d02c4b1e41366e5d4b81690778baf331b7ad26708b4f83720bf41d16e'}
+2026-05-19 21:18:46 | INFO | bot.client | API response | status_code=200 payload={'orderId': 13163379603, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'l9RqZJ0uS4IOruSPEItKXR', 'price': '200000.00', 'avgPrice': '0.00', 'origQty': '0.0010', 'executedQty': '0.0000', 'cumQty': '0.0000', 'cumQuote': '0.000000', 'timeInForce': 'GTC', 'type': 'LIMIT', 'reduceOnly': False, 'closePosition': False, 'side': 'SELL', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'LIMIT', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1779205726504}
+2026-05-19 21:18:46 | INFO | bot.client | API request | method=GET url=https://testnet.binancefuture.com/fapi/v1/order signed=True params={'symbol': 'BTCUSDT', 'orderId': 13163379603, 'timestamp': 1779205726710, 'recvWindow': 5000, 'signature': '5e8dac2d83d245e96c77e2405a7a9587027ceb1ec7d3603e58b49b92f1d1d505'}
+2026-05-19 21:18:48 | INFO | bot.client | API response | status_code=200 payload={'orderId': 13163379603, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'l9RqZJ0uS4IOruSPEItKXR', 'price': '200000.00', 'avgPrice': '0.00', 'origQty': '0.0010', 'executedQty': '0.0000', 'cumQuote': '0.000000', 'timeInForce': 'GTC', 'type': 'LIMIT', 'reduceOnly': False, 'closePosition': False, 'side': 'SELL', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'LIMIT', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'time': 1779205726504, 'updateTime': 1779205726504}
